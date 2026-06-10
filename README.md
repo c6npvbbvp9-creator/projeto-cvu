@@ -52,30 +52,5 @@ RELATÓRIO TÉCNICO — Construção do Modelo Preditivo de CVU
   - Usinas com CVU < R$10/MWh excluídas do cálculo de MAPE (denominador muito pequeno distorcea
   métrica — usinas nucleares com CVU ~R$15-30/MWh)
 
-  ---
-  Evolução da acurácia ao longo do desenvolvimento
-
-  ┌───────────────────────────────────┬────────────────┬────────────┐
-  │             Iteração              │ MAPE Validação │ MAPE Teste │
-  ├───────────────────────────────────┼────────────────┼────────────┤
-  │ Baseline (3 anos de dados)        │ 9,08%          │ 14,04%     │
-  ├───────────────────────────────────┼────────────────┼────────────┤
-  │ + Histórico 2005–2024             │ 6,42%          │ 8,23%      │
-  ├───────────────────────────────────┼────────────────┼────────────┤
-  │ + PLD histórico (99,7% cobertura) │ 6,42%          │ 8,23%      │
-  ├───────────────────────────────────┼────────────────┼────────────┤
-  │ + Remoção de usinas fictícias     │ 6,17%          │ 7,65%      │
-  ├───────────────────────────────────┼────────────────┼────────────┤
-  │ + Médias móveis e lags adicionais │ 6,10%          │ 7,19%      │
-  ├───────────────────────────────────┼────────────────┼────────────┤
-  │ + Ensemble XGBoost + LightGBM     │ 5,98%          │ 6,80%      │
-  ├───────────────────────────────────┼────────────────┼────────────┤
-  │ + Features de regime e delta      │ 5,98%          │ 6,52%      │
-  ├───────────────────────────────────┼────────────────┼────────────┤
-  │ + ENA hidrológica                 │ 5,80%          │ 6,82%      │
-  └───────────────────────────────────┴────────────────┴────────────┘
-  Arquitetura do modelo
-  - Ensemble de dois algoritmos de gradient boosting: XGBoost + LightGBM com pesos iguais (50/50)
-  - A combinação foi escolhida porque os dois modelos cometem erros em conjuntos diferentes de
-  usinas — a média cancela parte dos erros individuais
-  - Early stopping em 50 rounds sobre o RMSE de validação para evitar overfitting
+ ---
+  
